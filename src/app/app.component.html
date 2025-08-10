@@ -1,0 +1,38 @@
+<div style="max-width:840px;margin:32px auto;font-family:system-ui">
+  <h2>Users </h2>
+
+  <div class="row">
+    <div class="card">
+      <h3>Register</h3>
+      <label>Username</label>
+      <input [(ngModel)]="reg.name" placeholder="mohamed">
+
+      <label style="margin-top:8px">Password</label>
+      <input [(ngModel)]="reg.password" type="password" placeholder="••••••">
+
+      <button class="btn" style="margin-top:12px" (click)="doRegister()" [disabled]="loading">Register</button>
+    </div>
+
+    <div class="card">
+      <h3>Login</h3>
+      <label>Username</label>
+      <input [(ngModel)]="log.name" placeholder="mohamed">
+
+      <label style="margin-top:8px">Password</label>
+      <input [(ngModel)]="log.password" type="password" placeholder="••••••">
+
+      <button class="btn" style="margin-top:12px" (click)="doLogin()" [disabled]="loading">Login</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>All Users</h3>
+    <button class="btn secondary" (click)="loadUsers()" [disabled]="loading">Load Users</button>
+    <ul style="margin-top:12px">
+      <li *ngFor="let u of users">{{u.name}} — {{u.password}}</li>
+    </ul>
+  </div>
+
+
+  <p *ngIf="msg" style="color:#444;margin-top:8px">{{msg}}</p>
+</div>
